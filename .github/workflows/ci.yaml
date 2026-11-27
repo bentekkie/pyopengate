@@ -13,9 +13,9 @@ jobs:
         python-version: ["3.12", "3.13"]
     steps:
       - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v4
+      - uses: astral-sh/setup-uv@v5
         with:
           python-version: ${{ matrix.python-version }}
-      - run: uv pip install --system -e ".[dev]"
-      - run: ruff check src tests
-      - run: pytest -v
+      - run: uv sync --extra dev
+      - run: uv run ruff check src tests
+      - run: uv run pytest -v
